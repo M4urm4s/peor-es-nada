@@ -1,0 +1,19 @@
+<ion-item>
+  <ion-img
+    *ngIf="publicacion.foto"
+    [src]="publicacion.foto"
+    slot="start"
+    style="width: 80px; height: 80px; object-fit: cover;">
+  </ion-img>
+  <ion-label>
+    <h2>{{ publicacion.titulo }}</h2>
+    <p>{{ publicacion.descripcion }}</p>
+    <ion-text color="medium">
+      <small>{{ publicacion.fecha | fechaFormato }}</small>
+    </ion-text>
+  </ion-label>
+  <ion-button slot="end" fill="clear" color="danger"
+    (click)="onEliminar()">
+    <ion-icon name="trash-outline"></ion-icon>
+  </ion-button>
+</ion-item>

@@ -1,0 +1,76 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/home"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Crear Aviso</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <!-- Campo: Título -->
+  <ion-item>
+    <ion-input
+      label="Título del aviso"
+      labelPlacement="floating"
+      [formControl]="formulario.controls.titulo"
+      type="text">
+    </ion-input>
+  </ion-item>
+  <!-- Mensaje de validación: título -->
+  <ion-text color="danger"
+    *ngIf="formulario.controls.titulo.touched
+      && formulario.controls.titulo.errors">
+    <small *ngIf="formulario.controls.titulo.errors?.['required']">
+      El título es obligatorio.
+    </small>
+    <small *ngIf="formulario.controls.titulo.errors?.['minlength']">
+      El título debe tener al menos 5 caracteres.
+    </small>
+  </ion-text>
+
+  <!-- Campo: Descripción -->
+  <ion-item>
+    <ion-input
+      label="Descripción del aviso"
+      labelPlacement="floating"
+      [formControl]="formulario.controls.descripcion"
+      type="text">
+    </ion-input>
+  </ion-item>
+  <!-- Mensaje de validación: descripción -->
+  <ion-text color="danger"
+    *ngIf="formulario.controls.descripcion.touched
+      && formulario.controls.descripcion.errors">
+    <small *ngIf="formulario.controls.descripcion.errors?.['required']">
+      La descripción es obligatoria.
+    </small>
+    <small *ngIf="formulario.controls.descripcion.errors?.['minlength']">
+      La descripción debe tener al menos 20 caracteres.
+    </small>
+  </ion-text>
+
+  <!-- Fotografía capturada -->
+  <ion-img *ngIf="fotoCapturada" [src]="fotoCapturada"
+    style="margin-top: 16px; border-radius: 8px;">
+  </ion-img>
+
+  <!-- Botón: Capturar foto -->
+  <ion-button expand="block" color="secondary"
+    (click)="capturarFoto()"
+    style="margin-top: 16px;">
+    <ion-icon name="camera-outline" slot="start"></ion-icon>
+    Tomar Fotografía
+  </ion-button>
+
+  <!-- Botón: Guardar publicación -->
+  <ion-button expand="block" color="success"
+    [disabled]="formulario.invalid"
+    (click)="onGuardar()"
+    style="margin-top: 16px;">
+    <ion-icon name="save-outline" slot="start"></ion-icon>
+    Publicar Aviso
+  </ion-button>
+
+</ion-content>
